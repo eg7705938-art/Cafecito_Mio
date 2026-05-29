@@ -1,0 +1,435 @@
+/* === GOOGLE FONTS === */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Playfair+Display:wght@700&display=swap');
+@import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css');
+
+/* === VARIABLES DE COLOR === */
+:root {
+    --verde-principal: #0F4C3A;
+    --verde-claro: #1A5D4A;
+    --dorado: #C9A961;
+    --crema: #F8F5F0;
+    --texto: #2C2C2C;
+    --sombra: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+/* === BANNER IMAGEN COMPLETA - NO RECORTA NADA === */
+.hero {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16/5; /* Ajusta 16/5 a la proporción de tu imagen */
+    background: url('en.jpeg') center center/contain no-repeat;
+    background-color: #0F4C3A; /* Fondo para las barras que sobren */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: #d0fdd7;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+}
+
+/* === BANNER CON TEXTO ABAJO A LA IZQUIERDA === */
+.hero {
+    position: relative;
+    background: linear-gradient(rgba(15, 76, 58, 0.75), rgba(15, 76, 58, 0.75)), 
+                url('en.jpeg') center center/cover no-repeat;
+    background-color: #0F4C3A;
+    color: white;
+    height: 45vh; /* Ajusta la altura: 40vh más chico, 50vh más alto */
+    max-height: 400px;
+    min-height: 300px;
+    padding: 30px 40px; /* Espacio desde los bordes */
+    display: flex;
+    align-items: flex-end; /* Alinea abajo */
+    justify-content: flex-start; /* Alinea a la izquierda */
+    text-align: left; /* Texto alineado a la izquierda */
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0) 60%);
+    z-index: 1;
+}
+
+.hero .logo, .hero h1, .hero p {
+    position: relative;
+    z-index: 2; /* Para que el texto quede encima del degradado */
+}
+
+.hero .logo {
+    display: none; /* Ocultamos el círculo blanco porque ya está en tu imagen */
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    letter-spacing: 3px;
+    margin-bottom: 5px;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.6);
+}
+
+.hero p {
+    font-style: italic;
+    font-size: 18px;
+    font-weight: 300;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.6);
+    margin: 0;
+}
+/* === MENU HORIZONTAL STICKY === */
+nav { 
+    background: #2A7F72; 
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    position: sticky;
+    top: 0;
+    z-index: 999;
+}
+nav ul { 
+    display: flex; 
+    justify-content: center; 
+    list-style: none; 
+    flex-wrap: wrap;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+nav a {
+    color: #EDF7F6; 
+    text-decoration: none; 
+    padding: 18px 28px; 
+    display: block;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    position: relative;
+}
+nav a:after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    height: 3px;
+    background: var(--verde-principal);
+    transition: all 0.3s ease;
+    transform: translateX(-50%);
+}
+nav a:hover:after, nav a.activo:after { width: 70%; }
+nav a:hover, nav a.activo { color: var(--verde-principal); }
+
+body:not(.inicio) nav a:after { background: var(--color-pagina, var(--verde-principal)); }
+body:not(.inicio) nav a:hover, body:not(.inicio) nav a.activo { color: var(--color-pagina, var(--verde-principal)); }
+
+/* === CONTENIDO === */
+.contenido { 
+    max-width: 1100px; 
+    margin: 60px auto; 
+    padding: 0 30px; 
+}
+.contenido h2 { 
+    font-family: 'Playfair Display', serif;
+    color: var(--verde-principal); 
+    font-size: 42px; 
+    margin-bottom: 15px;
+    text-align: center;
+}
+body:not(.inicio) .contenido h2 { color: var(--color-pagina, var(--verde-principal)); }
+
+.contenido h2:after {
+    content: ""; 
+    display: block; 
+    width: 80px; 
+    height: 4px; 
+    background: var(--dorado); 
+    margin: 15px auto 40px auto;
+    border-radius: 2px;
+}
+.contenido > p { 
+    font-size: 18px; 
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 40px auto;
+    color: #555;
+}
+.contenido img { 
+    margin-top: 30px; 
+    max-width: 100%; 
+    border-radius: 12px; 
+    box-shadow: var(--sombra);
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* === VALORES SIN CARDS - DISEÑO PRO === */
+.lista-valores { 
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 40px;
+    margin-top: 50px;
+}
+.valor-item { 
+    padding: 30px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: var(--sombra);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border-left: 5px solid var(--color-pagina, #6B21A8);
+}
+.valor-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+}
+.valor-item i {
+    font-size: 40px;
+    color: var(--color-pagina, #6B21A8);
+    margin-bottom: 15px;
+}
+.valor-item h3 { 
+    color: var(--texto); 
+    font-size: 24px; 
+    margin-bottom: 12px;
+    font-weight: 600;
+}
+.valor-item p { color: #666; text-align: left; }
+
+/* === PRODUCTOS SIN CARDS - DISEÑO MENU === */
+.lista-productos { 
+    background: white;
+    border-radius: 12px;
+    padding: 40px;
+    box-shadow: var(--sombra);
+    margin-top: 40px;
+}
+.producto-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 0;
+    border-bottom: 1px dashed #DDD;
+    gap: 20px;
+}
+.producto-item:last-child { border-bottom: none; }
+.producto-item:hover { background: #FAFAFA; margin: 0 -40px; padding: 25px 40px; }
+.producto-info { display: flex; align-items: center; gap: 20px; }
+.producto-info i {
+    font-size: 32px;
+    color: var(--color-pagina, #9F1239);
+    width: 50px;
+    text-align: center;
+}
+.producto-info h3 { color: var(--texto); font-size: 21px; font-weight: 600; }
+.producto-info p { color: #777; font-size: 14px; margin-top: 5px; }
+.producto-precio { 
+    color: var(--color-pagina, #9F1239); 
+    font-size: 24px; 
+    font-weight: 700; 
+    white-space: nowrap;
+    font-family: 'Playfair Display', serif;
+}
+
+/* === BOTONES === */
+.btn {
+    background: #2A7F72;
+    color: white;
+    padding: 14px 35px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    display: inline-block;
+    text-decoration: none;
+}
+.btn:hover {
+    background: var(--verde-claro);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(15, 76, 58, 0.3);
+}
+
+/* === FOOTER === */
+footer { 
+    background: #1B5E53; 
+    color: #EDF7F6; 
+    text-align: center; 
+    padding: 40px 20px; 
+    margin-top: 80px; 
+}
+footer p { opacity: 0.8; }
+footer .social { margin-top: 15px; }
+footer .social a { 
+    color: white; 
+    font-size: 22px; 
+    margin: 0 10px;
+    transition: color 0.3s;
+}
+footer .social a:hover { color: var(--dorado); }
+
+/* === RESPONSIVE === */
+@media (max-width: 768px) {
+    .hero h1 { font-size: 36px; }
+    nav ul { flex-direction: column; }
+    nav a { text-align: center; border-bottom: 1px solid #F0F0F0; }
+    nav a:after { display: none; }
+    .contenido h2 { font-size: 32px; }
+    .producto-item { flex-direction: column; align-items: flex-start; }
+    .producto-precio { margin-top: 10px; align-self: flex-end; }
+    .lista-valores { grid-template-columns: 1fr; }
+}
+/* === PRODUCTOS CON IMAGEN - VERSIÓN ARREGLADA === */
+.lista-productos { 
+    background: white;
+    border-radius: 12px;
+    padding: 40px;
+    box-shadow: var(--sombra);
+    margin-top: 40px;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+.producto-item {
+    display: block; /* Quitamos el flex horizontal */
+    text-align: center;
+    padding: 35px 0;
+    border-bottom: 1px dashed #DDD;
+}
+.producto-item:last-child { border-bottom: none; }
+
+/* ESTA ES LA CLAVE PARA LA IMAGEN CHICA */
+.producto-item img {
+    width: 100%;
+    max-width: 280px; /* Cambia aquí: 200px más chica, 320px más grande */
+    height: 200px; /* Alto fijo para que todas queden iguales */
+    object-fit: cover; /* No se deforma la imagen */
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    margin: 0 auto 20px auto;
+    display: block;
+}
+
+.producto-info { display: block; }
+.producto-info i { display: none; } /* Ocultamos el ícono si hay imagen */
+
+.producto-info h3 { 
+    color: var(--texto); 
+    font-size: 22px; 
+    font-weight: 600; 
+    margin-bottom: 8px;
+}
+.producto-info p { 
+    color: #777; 
+    font-size: 15px; 
+    margin-bottom: 15px;
+    max-width: 400px;
+    margin-left: auto;
+    margin-right: auto;
+}
+.producto-precio { 
+    color: var(--color-pagina, #9F1239); 
+    font-size: 28px; 
+    font-weight: 700; 
+    font-family: 'Playfair Display', serif;
+    display: block; /* Forzamos que quede abajo */
+}
+body { 
+    font-family: 'Poppins', sans-serif; 
+    background: #F5EFE6;
+    background-attachment: fixed; /* El degradado no se mueve al hacer scroll */
+    color: var(--texto);
+    line-height: 1.7;
+}
+
+.btn-whatsapp-flotante {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background-color: #25D366;
+    color: white;
+    padding: 16px;
+    border-radius: 50%;
+    font-size: 30px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+    z-index: 1000;
+    text-decoration: none;
+}
+
+/* Botón flotante de Instagram */
+.btn-instagram {
+    position: fixed;           /* Se queda fijo en la pantalla */
+    width: 60px;               /* Tamaño del botón */
+    height: 60px;
+    bottom: 50px;              /* Distancia desde abajo */
+    right: 50px;               /* Distancia desde la derecha */
+    background: linear-gradient(45deg, #f09433 0%,#e6683c 25%,#dc2743 50%,#cc2366 75%,#bc1888 100%); /* Colores de IG */
+    color: white;
+    border-radius: 50%;        /* Redondo */
+    text-align: center;
+    font-size: 30px;
+    box-shadow: 2px 2px 3px #999; /* Sombra */
+    z-index: 1000;             /* Encima de todo */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    transition: all 0.3s ease; /* Animación suave */
+}
+
+.btn-instagram:hover {
+    transform: scale(1.1);     /* Crece al pasar el mouse */
+}
+   /* Botón flotante de Instagram */
+.btn-facebook {
+    position: fixed;           /* Se queda fijo en la pantalla */
+    width: 60px;               /* Tamaño del botón */
+    height: 60px;
+    bottom: 100px;              /* Distancia desde abajo */
+    right: 100px;               /* Distancia desde la derecha */
+    background: #1877F2; /* Azul oficial */
+    color: white;
+    border-radius: 50%;        /* Redondo */
+    text-align: center;
+    font-size: 30px;
+    box-shadow: 2px 2px 3px #999; /* Sombra */
+    z-index: 1000;             /* Encima de todo */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    transition: all 0.3s ease; /* Animación suave */
+}
+
+.btn-facebook:hover {
+    transform: scale(1.1);     /* Crece al pasar el mouse */
+}
+
+.contenido {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.contenido h1 {
+    color: #8B4513;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.info-contacto {
+    background-color: #f8eee7;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 30px;
+    line-height: 1.8;
+}
+
+.mapa {
+    width: 100%;
+    border-radius: 8px;
+    overflow: hidden; /* Para que las esquinas redondeadas se vean */
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.mapa iframe {
+    width: 100%; /* Clave: 100% de ancho para que sea responsivo */
+    display: block;
+}
